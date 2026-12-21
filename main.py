@@ -63,6 +63,9 @@ def validate(text):
     # Criterion 3: no stock dead-phone/broken-alarm wording.
     assert "phone" not in text and "battery" not in text
     assert len(text.split()) <= 18, len(text.split())
+    # Revision lock (in-window): culprit and device named once each;
+    # repeating either would pad the mutter (criterion 5).
+    assert text.count("cat") == 1 and text.count("alarm") == 1
     return text
 
 
