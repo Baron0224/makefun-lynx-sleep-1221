@@ -66,6 +66,9 @@ def validate(text):
     # Revision lock (in-window): culprit and device named once each;
     # repeating either would pad the mutter (criterion 5).
     assert text.count("cat") == 1 and text.count("alarm") == 1
+    # Second revision: exactly two commas — alarm, cat, surrender;
+    # a third beat would need a second breath (criterion 4).
+    assert text.count(",") == 2
     return text
 
 
