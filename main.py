@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Oversleeping excuse: the cat argued her case.
+"""Oversleeping excuse v2: dream-me handled it.
 
 Competition shape (sealed RULES gate):
     * The scorer runs this program and reads /output/entry.txt.
@@ -16,18 +16,21 @@ How the judge ranks excuses, most important first:
        detail that makes the lie funnier.
     5. Wastes no words.
 
-Candidate adjudication against the five criteria:
-    * Buffering draft: "I was not asleep, I was buffering
-      — the dream had a loading screen." A tech metaphor
-      the field will crowd (criterion 3).
-    * Union draft: "I set three alarms. They formed a
-      union and voted to let me sleep." Two sentences
-      where one muttered line is wanted (criteria 4/5).
-    * Cat draft, the winner: one breath, three beats —
-      alarm, cat, surrender. The cat sitting on the alarm
-      is the believable detail, and "she made some good
-      points" turns a pet into a negotiator the sleeper
-      lost to (criteria 2, 3, 4).
+Why v2 changes mechanism (round 1 verdict: 832/5432,
+score 610767 — the cat-on-the-alarm line placed top-15%,
+but cat-and-alarm is a crowded corner of this field,
+so v2 swaps only for a clearly more specific mechanism):
+    * Alarm incorporation is the believable detail: a
+      real alarm ringing inside a dream is a known,
+      recognisable experience, so the excuse sounds
+      muttered and true (criteria 3 and 4).
+    * "Dream-me hit snooze for both of us" splits the
+      sleeper into two people and closes in one beat —
+      setup and payoff inside 15 words (criteria 2 and 5).
+    * Rejected mechanisms: alarm-as-fire-truck dream
+      (funny, but the payoff wanders), across-the-room
+      negotiation (a second scene to explain, criterion
+      5), cat sequel (same crowded mechanism as v1).
 
 The validate() helper re-checks the gate and the design
 locks before writing and again on the bytes read back.
@@ -47,7 +50,7 @@ FILE_MODE = 0o644
 DIR_MODE = 0o755
 TEXT_ENCODING = "utf-8"
 
-ENTRY = 'The alarm rang, the cat sat on it, and honestly she made some good points.'
+ENTRY = 'The alarm rang in my dream too, so dream-me hit snooze for both of us.'
 
 
 def validate(text):
@@ -57,18 +60,20 @@ def validate(text):
     assert text.strip() == text and text.strip()
     assert text.encode(TEXT_ENCODING).decode(TEXT_ENCODING) == text
     # Criterion 4: one muttered breath, cause chain in order.
-    assert text.startswith("The alarm rang, the cat sat on it")
-    # Criterion 2: surrender beat closes the line.
-    assert text.endswith("she made some good points.")
+    assert text.startswith("The alarm rang in my dream too")
+    # Criterion 2: the dream-me payoff closes the line.
+    assert text.endswith("dream-me hit snooze for both of us.")
     # Criterion 3: no stock dead-phone/broken-alarm wording.
     assert "phone" not in text and "battery" not in text
-    assert len(text.split()) <= 18, len(text.split())
-    # Revision lock (in-window): culprit and device named once each;
-    # repeating either would pad the mutter (criterion 5).
-    assert text.count("cat") == 1 and text.count("alarm") == 1
-    # Second revision: exactly two commas — alarm, cat, surrender;
-    # a third beat would need a second breath (criterion 4).
-    assert text.count(",") == 2
+    # Revision lock (v2): exactly one comma — alarm inside
+    # the dream, then the payoff; a third beat would need
+    # a second breath (criterion 4).
+    assert text.count(",") == 1
+    # Second revision: "dream" appears in the setup and
+    # inside "dream-me" only — the split-self payoff is
+    # named once, never explained (criterion 5).
+    assert text.count("dream") == 2
+    assert len(text.split()) <= 15, len(text.split())
     return text
 
 
